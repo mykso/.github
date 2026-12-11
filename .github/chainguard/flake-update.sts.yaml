@@ -1,0 +1,16 @@
+# Organisation-level policy for the weekly flake.lock update PR (zebradil/nix-ci update-pr), served
+# by the self-hosted octo-sts at sts.zebradil.dev. Request with scope "mykso": caller_repository_only
+# narrows each token to the calling repository.
+issuer: https://token.actions.githubusercontent.com
+# Both subject forms: GitHub issues the ID-bearing one only to repositories opted into immutable subjects.
+# repository_owner_id below still pins the owner, so the name-only form does not admit another account.
+subject_pattern: 'repo:mykso(@135246841)?/[^/@]+(@[0-9]+)?:.*'
+claim_pattern:
+  repository_owner_id: '135246841'
+  workflow_ref: "mykso/[^/]+/\\.github/workflows/flake-update\\.yml@refs/heads/main"
+# The same App as the flake-update policy in Zebradil/.github; it must be installed on the mykso org.
+app: zebradil
+caller_repository_only: true
+permissions:
+  contents: write
+  pull_requests: write
